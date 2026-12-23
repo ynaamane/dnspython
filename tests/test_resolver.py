@@ -672,6 +672,18 @@ www.example. IN A
             ],
         )
 
+    def testSearchListsNoRepeats(self):
+        for search, qname, expected in (
+            (".", "www", ["www"]),
+            (".", "www.a", ["www.a"]),
+            (". example.org", "www", ["www", "www.example.org"]),
+            ("example.org example.org", "www", ["www.example.org", "www"]),
+        ):
+            res = dns.resolver.Resolver(configure=False)
+            res.read_resolv_conf(StringIO(f"nameserver 127.0.0.53\nsearch {search}\n"))
+            qnames = res._get_qnames_to_try(dns.name.from_text(qname, None), True)
+            self.assertEqual(qnames, [dns.name.from_text(x) for x in expected])
+
     def testSearchListsAbsolute(self):
         res = dns.resolver.Resolver(configure=False)
         qname = dns.name.from_text("absolute")

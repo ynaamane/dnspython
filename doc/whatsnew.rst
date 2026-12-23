@@ -18,6 +18,9 @@ What's New in dnspython
 * DDR processing now ignores an SVCB record which declares a mandatory
   parameter key it does not honor, as RFC 9462 section 3 requires.
 
+* The resolver no longer tries the same name twice when the search list has the
+  root, as with the ``search .`` that systemd-resolved writes to ``resolv.conf``.
+
 * ``dns.rdataset.Rdataset.processing_order()`` is no longer quadratic
   for the weighted types, SRV and URI.
 

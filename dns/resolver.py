@@ -1139,7 +1139,8 @@ class BaseResolver:
                     qnames_to_try.append(abs_qname)
             else:
                 qnames_to_try.append(abs_qname)
-        return qnames_to_try
+        # Drop repeats; a root in the search list, "search .", gives abs_qname again.
+        return list(dict.fromkeys(qnames_to_try))
 
     def use_tsig(
         self,
